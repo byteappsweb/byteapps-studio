@@ -10,7 +10,7 @@ const products = [
     tagline: "A more useful, more personal Mac desktop.",
     description: "Customize your widgets with Glass mode, control music, and keep notes, to-dos, and files within reach on your Mac desktop.",
     icon: "/assets/products/deskwidgets-icon.png", screenshot: "/assets/products/deskwidgets-purple.webp", accent: "violet",
-    href: "/deskwidgets", action: "Explore the app", websiteHref: "https://www.deskwidgets.com/",
+    href: "/deskwidgets", action: "Explore the app",
     appStoreHref: "https://apps.apple.com/us/app/deskwidgets-desktop-widgets/id6446226257?mt=12",
   },
   {

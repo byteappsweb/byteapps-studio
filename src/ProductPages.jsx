@@ -115,7 +115,9 @@ export function ProductPage({ page, product, onSupport }) {
       <p className="detail-intro">{page.intro}</p>
       <div className="detail-actions">
         <a className="detail-button" href={product.appStoreHref} target="_blank" rel="noopener noreferrer">Download on the App Store <span aria-hidden="true">↗</span></a>
-        <a className="detail-text-link" href={product.websiteHref} target="_blank" rel="noopener noreferrer">Visit product website <span aria-hidden="true">↗</span></a>
+        {product.websiteHref && (
+          <a className="detail-text-link" href={product.websiteHref} target="_blank" rel="noopener noreferrer">Visit product website <span aria-hidden="true">↗</span></a>
+        )}
       </div>
       <p className="detail-availability">For Mac · Free download with in-app purchases</p>
       <img className="detail-product-shot" src={page.screenshot} alt={page.screenshotAlt ?? `${product.name} showing its desktop workspace`} width="1600" height="1000" fetchPriority="high" />
