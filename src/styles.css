@@ -115,6 +115,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #b73508; outline-offs
 .legal-help a { color: #515158; font-size: 13px; overflow-wrap: anywhere; }
 .legal-summary { padding: 26px 30px; margin-bottom: 42px; background: #efefeb; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; }
 .legal-content { min-width: 0; }
+.legal-opening { margin-bottom: 40px; }
 .legal-content section { scroll-margin-top: 32px; margin-bottom: 40px; }
 .legal-content section:last-child { margin-bottom: 0; }
 .legal-content h2 { margin: 0 0 16px; font-size: 23px; line-height: 1.35; letter-spacing: -.025em; }

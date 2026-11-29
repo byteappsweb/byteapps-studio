@@ -1,9 +1,11 @@
+import { productLegalPages, productPolicyNavigation } from "./ProductLegalPages.jsx";
+
 export const SUPPORT_EMAIL = "support@byteapps.studio";
 const company = "Shenzhen Chengsi Technology Co., Ltd.";
 const Contact = () => <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
 const PaddleSupport = () => <a href="https://paddle.net/">Paddle buyer support</a>;
 
-export const legalPages = {
+const studioLegalPages = {
   "/terms": {
     title: "Terms of Service",
     description: "Terms of Service for ByteApps Studio, our website, and all our apps, including licenses, subscriptions, Paddle purchases, and customer support.",
@@ -162,21 +164,33 @@ export const legalPages = {
   },
 };
 
-export function LegalLinks({ currentPath }) {
-  return <nav className="legal-links" aria-label="Terms and policies">
-    {Object.entries(legalPages).map(([path, page]) => <a key={path} href={path} aria-current={currentPath === path ? "page" : undefined}>{page.title}</a>)}
+export const legalPages = { ...studioLegalPages, ...productLegalPages };
+
+export function LegalLinks({ currentPath, productPath = currentPath }) {
+  const product = productPolicyNavigation[productPath];
+  const links = product ? [
+    [`${productPath}/privacy-policy`, "Privacy Policy"],
+    [`${productPath}/terms-of-use`, "Terms of Use"],
+    [product.faqHref, "FAQ"],
+  ] : Object.entries(studioLegalPages).map(([path, page]) => [path, page.title]);
+
+  return <nav className="legal-links" aria-label={product ? `${product.name} resources` : "Terms and policies"}>
+    {links.map(([href, title]) => <a key={href} href={href} aria-current={currentPath === href ? "page" : undefined}>{title}</a>)}
   </nav>;
 }
 
 export function LegalPage({ page, pathname }) {
+  const product = productPolicyNavigation[page.productPath];
+  const supportEmail = product?.supportEmail ?? SUPPORT_EMAIL;
+
   return <main className="legal-page" id="top">
     <header className="legal-heading">
-      <a className="legal-back" href="/">← Back to the studio</a>
-      <p className="kicker">Terms & policies</p>
+      <a className="legal-back" href={page.productPath ?? "/"}>← Back to {product?.name ?? "the studio"}</a>
+      <p className="kicker">{product?.name ?? "Terms & policies"}</p>
       <h1>{page.title}</h1>
-      <p className="legal-intro">{page.intro}</p>
-      <p className="legal-date">Effective date: <time dateTime="2026-10-11">October 11, 2026</time> · Applies to all ByteApps Studio apps</p>
-      <LegalLinks currentPath={pathname} />
+      {page.intro && <p className="legal-intro">{page.intro}</p>}
+      {!product && <p className="legal-date">Effective date: <time dateTime="2026-10-11">October 11, 2026</time> · Applies to all ByteApps Studio apps</p>}
+      <LegalLinks currentPath={pathname} productPath={page.productPath} />
     </header>
     <div className="legal-layout">
       <aside className="legal-sidebar">
@@ -184,10 +198,11 @@ export function LegalPage({ page, pathname }) {
           <p className="kicker">On this page</p>
           {page.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title.replace(/^\d+\. /, "")}</a>)}
         </nav>
-        <div className="legal-help"><p>Here to help.</p><a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></div>
+        <div className="legal-help"><p>Here to help.</p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></div>
       </aside>
       <article className="legal-content" aria-label={page.title}>
-        <div className="legal-summary"><p>{page.summary}</p></div>
+        {page.summary && <div className="legal-summary"><p>{page.summary}</p></div>}
+        {page.opening && <div className="legal-opening">{page.opening}</div>}
         {page.sections.map((section) => <section id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
           <h2 id={`${section.id}-title`}>{section.title}</h2>{section.content}
         </section>)}

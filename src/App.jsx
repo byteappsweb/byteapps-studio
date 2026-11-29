@@ -124,7 +124,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
   }
 
   useEffect(() => {
-    document.title = page ? `${page.title} — ByteApps Studio` : "ByteApps Studio — Thoughtful apps for Mac";
+    document.title = page ? `${page.documentTitle ?? page.title} — ByteApps Studio` : "ByteApps Studio — Thoughtful apps for Mac";
     if (page) document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
   }, [page]);
 
@@ -172,7 +172,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
       <footer>
         <div><StudioBrand href={isHome ? "#top" : "/"} footer /><p>Thoughtful apps for Mac.</p></div>
         <div className="footer-navigation">
-          <LegalLinks currentPath={currentPath} />
+          <LegalLinks currentPath={currentPath} productPath={legalPage?.productPath} />
         </div>
         <p className="copyright">© 2026 Shenzhen Chengsi Technology Co., Ltd.</p>
       </footer>

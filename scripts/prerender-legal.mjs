@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { createServer } from "vite";
 import react from "@vitejs/plugin-react";
 import { createElement } from "react";
@@ -26,16 +27,17 @@ try {
     description: "ByteApps Studio creates thoughtful Mac apps, including DeskWidgets, Desktop Organizer, and Desktop for Gmail +Google Apps.",
   };
   for (const [pathname, page] of [["/", home], ["/pricing", pricingPage], [gmailPage.path, gmailPage], ...Object.entries(productPages), ...Object.entries(legalPages)]) {
-    const title = pathname === "/" ? page.title : `${page.title} — ByteApps Studio`;
+    const title = pathname === "/" ? page.title : `${page.documentTitle ?? page.title} — ByteApps Studio`;
     const html = template
       .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttribute(page.description)}" />`)
       .replace("</head>", `    <link rel="canonical" href="https://byteapps.studio${pathname}" />\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${renderToString(createElement(App, { pathname }))}</div>`);
     const destination = pathname === "/" ? "dist/client/index.html" : `dist/client${pathname}.html`;
+    await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, html);
   }
-  console.log("Rendered the homepage, all three product pages, /pricing, /terms, /privacy, and /refunds as standalone HTML pages.");
+  console.log("Rendered the homepage, product pages, pricing, and studio and product policies as standalone HTML pages.");
 } finally {
   await server.close();
 }
