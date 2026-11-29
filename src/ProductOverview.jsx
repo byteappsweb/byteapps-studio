@@ -5,14 +5,15 @@ export function ProductIdentity({ product }) {
   </div>;
 }
 
-export function ProductFeatures({ title, features }) {
-  return <section className="detail-features" id="features" aria-labelledby="detail-features-title">
+export function ProductFeatures({ title, features, compact = false }) {
+  return <section className={`detail-features${compact ? " detail-features--compact" : ""}`} id="features" aria-labelledby="detail-features-title">
     <div className="detail-section-heading">
-      <p className="detail-eyebrow">Features</p>
+      {!compact && <p className="detail-eyebrow">Features</p>}
       <h2 id="detail-features-title">{title}</h2>
     </div>
     <div className="detail-feature-grid">
-      {features.map(([heading, description]) => <article className="detail-feature" key={heading}>
+      {features.map(([heading, description, icon]) => <article className="detail-feature" key={heading}>
+        {icon && <span className="detail-feature-icon"><img src={`/assets/icons/tabler/${icon}.svg`} width="24" height="24" alt="" /></span>}
         <h3>{heading}</h3><p>{description}</p>
       </article>)}
     </div>
