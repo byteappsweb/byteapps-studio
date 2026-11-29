@@ -3,12 +3,10 @@ export const productPolicyNavigation = {
   "/deskwidgets": {
     name: "DeskWidgets",
     supportEmail: "support@deskwidgets.com",
-    faqHref: "https://byteapps.super.site/deskwidgets/faq",
   },
   "/desktop-organizer": {
     name: "Desktop Organizer",
     supportEmail: "support@desktoporganizer.app",
-    faqHref: "https://byteapps.super.site/desktop-organizer/faq",
   },
 };
 

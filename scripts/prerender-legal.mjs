@@ -37,7 +37,7 @@ try {
     await mkdir(dirname(destination), { recursive: true });
     await writeFile(destination, html);
   }
-  console.log("Rendered the homepage, product pages, pricing, and studio and product policies as standalone HTML pages.");
+  console.log("Rendered the homepage, product pages, pricing, policies, and FAQs as standalone HTML pages.");
 } finally {
   await server.close();
 }

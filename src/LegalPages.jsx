@@ -1,4 +1,5 @@
 import { productLegalPages, productPolicyNavigation } from "./ProductLegalPages.jsx";
+import { ProductFaq, productFaqPages } from "./ProductFaqs.jsx";
 
 export const SUPPORT_EMAIL = "support@byteapps.studio";
 const company = "Shenzhen Chengsi Technology Co., Ltd.";
@@ -164,14 +165,14 @@ const studioLegalPages = {
   },
 };
 
-export const legalPages = { ...studioLegalPages, ...productLegalPages };
+export const legalPages = { ...studioLegalPages, ...productLegalPages, ...productFaqPages };
 
 export function LegalLinks({ currentPath, productPath = currentPath }) {
   const product = productPolicyNavigation[productPath];
   const links = product ? [
     [`${productPath}/privacy-policy`, "Privacy Policy"],
     [`${productPath}/terms-of-use`, "Terms of Use"],
-    [product.faqHref, "FAQ"],
+    [`${productPath}/faq`, "FAQ"],
   ] : Object.entries(studioLegalPages).map(([path, page]) => [path, page.title]);
 
   return <nav className="legal-links" aria-label={product ? `${product.name} resources` : "Terms and policies"}>
@@ -183,7 +184,7 @@ export function LegalPage({ page, pathname }) {
   const product = productPolicyNavigation[page.productPath];
   const supportEmail = product?.supportEmail ?? SUPPORT_EMAIL;
 
-  return <main className="legal-page" id="top">
+  return <main className={`legal-page${page.faq ? " legal-page--faq" : ""}`} id="top">
     <header className="legal-heading">
       <a className="legal-back" href={page.productPath ?? "/"}>← Back to {product?.name ?? "the studio"}</a>
       <p className="kicker">{product?.name ?? "Terms & policies"}</p>
@@ -192,7 +193,7 @@ export function LegalPage({ page, pathname }) {
       {!product && <p className="legal-date">Effective date: <time dateTime="2026-10-11">October 11, 2026</time> · Applies to all ByteApps Studio apps</p>}
       <LegalLinks currentPath={pathname} productPath={page.productPath} />
     </header>
-    <div className="legal-layout">
+    {page.faq ? <ProductFaq languages={page.faq} /> : <div className="legal-layout">
       <aside className="legal-sidebar">
         <nav aria-label="On this page">
           <p className="kicker">On this page</p>
@@ -207,6 +208,6 @@ export function LegalPage({ page, pathname }) {
           <h2 id={`${section.id}-title`}>{section.title}</h2>{section.content}
         </section>)}
       </article>
-    </div>
+    </div>}
   </main>;
 }
