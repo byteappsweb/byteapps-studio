@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { ProductContact } from "./ProductContact.jsx";
 import { ProductFeatures, ProductIdentity } from "./ProductOverview.jsx";
 
@@ -5,19 +6,46 @@ export const productPages = {
   "/deskwidgets": {
     productId: "deskwidgets",
     title: "DeskWidgets",
-    description: "Interactive widgets for your Mac desktop. Keep notes, tasks, calendars, timers, files, and system stats within reach with DeskWidgets.",
+    description: "Customize your Mac desktop with DeskWidgets. Try Glass mode, control music, play videos, and keep your tasks and files within reach.",
     accent: "#6241c6",
-    intro: "Put notes, tasks, calendars, and everyday tools right on your desktop. Choose the widgets you need and make them your own.",
+    intro: "Control music, play videos, and get things done right on your Mac desktop. Give your widgets a translucent finish with Glass mode.",
     compatibility: "Requires macOS 12.4 or later",
-    screenshot: "/assets/products/deskwidgets-detail.jpg",
-    featureTitle: "Useful tools, right on your desktop.",
+    screenshot: "/assets/products/deskwidgets-monochrome.webp",
+    screenshotAlt: "A monochrome DeskWidgets layout with a world clock map, music controls, reminders, and system stats",
+    featureTitle: "Interactive widgets for your Mac desktop.",
     features: [
-      ["Notes & to-dos", "Write a quick note and keep your next tasks visible while you work."],
-      ["Calendars & reminders", "See your schedule and keep important reminders close to your desktop."],
-      ["Timers for focus", "Use a Pomodoro timer or stopwatch to give your work a little structure."],
-      ["Files & app shortcuts", "Keep everyday files organized and open your favorite apps from a widget."],
-      ["Your Mac at a glance", "See CPU, memory, and network activity without opening another window."],
-      ["A desktop that feels like you", "Choose colors, fonts, sizes, and styles, then arrange widgets around your work."],
+      ["Glass mode & custom themes", "Let your wallpaper show through translucent widgets, or make them your own with custom colors, fonts, and sizes."],
+      ["Music & lyrics", "Play, pause, skip tracks, and follow along with lyrics from your desktop."],
+      ["Mirror, video & photos", "Use your Mac camera as a mirror or snap a photo, play videos, and display favorite photos in refreshed layouts."],
+      ["World clock & countdowns", "See local time across cities on a world map and track several upcoming dates in one Countdown widget."],
+      ["Notes, tasks & files", "Capture ideas, check off to-dos and reminders, see what's on your calendar, and open files and apps from your desktop."],
+      ["Focus & system stats", "Start a Pomodoro timer or stopwatch, play ambient sounds, and see CPU, memory, and network activity at a glance."],
+    ],
+    setups: [
+      {
+        title: "Themes & custom colors",
+        description: "Match your widgets to your wallpaper and give each one the colors and style you want.",
+        screenshot: "/assets/products/deskwidgets-pink.webp",
+        alt: "A pink desktop with a to-do list, music player, photo widgets, and matching folder colors",
+      },
+      {
+        title: "Files, notes, to-dos & music",
+        description: "Keep the tools you use together, from file shortcuts and reminders to notes and music controls.",
+        screenshot: "/assets/products/deskwidgets-blue.webp",
+        alt: "A blue desktop with reminders, a file zone, notes, a web widget, and a record player with lyrics",
+      },
+      {
+        title: "Mix and match widgets",
+        description: "Arrange clocks, timers, file shortcuts, and music controls around the way you work.",
+        screenshot: "/assets/products/deskwidgets-burgundy.webp",
+        alt: "A burgundy desktop with clocks, a calculator, a focus timer, and music widgets",
+      },
+      {
+        title: "Widget design concepts",
+        description: "An orange concept layout exploring ideas like reading lists, activity tracking, and games.",
+        screenshot: "/assets/products/deskwidgets-orange.webp",
+        alt: "An orange desktop concept with coffee tracking, a bookshelf, and activity widgets",
+      },
     ],
   },
   "/desktop-organizer": {
@@ -40,6 +68,44 @@ export const productPages = {
   },
 };
 
+function ProductSetupGallery({ setups }) {
+  const trackRef = useRef(null);
+
+  function moveBySlide(direction) {
+    const track = trackRef.current;
+    const [first, second] = track.children;
+    const step = second.offsetLeft - first.offsetLeft;
+    const end = track.scrollWidth - track.clientWidth;
+    let destination = track.scrollLeft + direction * step;
+    if (direction < 0 && track.scrollLeft <= 1) destination = end;
+    if (direction > 0 && track.scrollLeft >= end - 1) destination = 0;
+    track.scrollTo({ left: destination });
+  }
+
+  return (
+    <section className="detail-workspace" id="desktop-setups" aria-labelledby="detail-setups-title">
+      <div className="detail-setup-header">
+        <h2 id="detail-setups-title">Make it your desktop.</h2>
+        <div className="detail-setup-controls">
+          <button type="button" aria-label="Previous desktop example" aria-controls="detail-setup-track" onClick={() => moveBySlide(-1)}>←</button>
+          <button type="button" aria-label="Next desktop example" aria-controls="detail-setup-track" onClick={() => moveBySlide(1)}>→</button>
+        </div>
+      </div>
+      <div className="detail-setup-track" id="detail-setup-track" ref={trackRef} role="group" aria-label="Desktop examples" tabIndex={0}>
+        {setups.map((setup) => (
+          <figure className="detail-setup" key={setup.title}>
+            <img src={setup.screenshot} alt={setup.alt} width="1200" height="750" loading="lazy" decoding="async" />
+            <figcaption>
+              <h3>{setup.title}</h3>
+              <p>{setup.description}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function ProductPage({ page, product, onSupport }) {
   return <main className="detail-page detail-page--app" id="top" style={{ "--product-accent": page.accent }}>
     <div className="detail-breadcrumb"><a href="/#apps">← All apps</a></div>
@@ -52,10 +118,11 @@ export function ProductPage({ page, product, onSupport }) {
         <a className="detail-text-link" href={product.websiteHref} target="_blank" rel="noopener noreferrer">Visit product website <span aria-hidden="true">↗</span></a>
       </div>
       <p className="detail-availability">For Mac · Free download with in-app purchases</p>
-      <img className="detail-product-shot" src={page.screenshot} alt={`${product.name} showing its desktop workspace`} width="1600" height="1000" fetchPriority="high" />
+      <img className="detail-product-shot" src={page.screenshot} alt={page.screenshotAlt ?? `${product.name} showing its desktop workspace`} width="1600" height="1000" fetchPriority="high" />
       <div className="detail-preview-caption"><span>{page.compatibility}</span><a className="detail-text-link" href="#features">Explore the features <span aria-hidden="true">↓</span></a></div>
     </section>
     <ProductFeatures title={page.featureTitle} features={page.features} />
+    {page.setups && <ProductSetupGallery setups={page.setups} />}
     <ProductContact onSupport={onSupport} />
   </main>;
 }

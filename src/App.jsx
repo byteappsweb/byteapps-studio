@@ -8,8 +8,8 @@ const products = [
   {
     id: "deskwidgets", platform: "macOS", name: "DeskWidgets",
     tagline: "A more useful, more personal Mac desktop.",
-    description: "Interactive widgets for notes, to-dos, reminders, files, calendars, timers, system stats, and the small things you want within reach.",
-    icon: "/assets/products/deskwidgets-icon.png", screenshot: "/assets/products/deskwidgets-shot.jpg", accent: "violet",
+    description: "Customize your widgets with Glass mode, control music, and keep notes, to-dos, and files within reach on your Mac desktop.",
+    icon: "/assets/products/deskwidgets-icon.png", screenshot: "/assets/products/deskwidgets-purple.webp", accent: "violet",
     href: "/deskwidgets", action: "Explore the app", websiteHref: "https://www.deskwidgets.com/",
     appStoreHref: "https://apps.apple.com/us/app/deskwidgets-desktop-widgets/id6446226257?mt=12",
   },
