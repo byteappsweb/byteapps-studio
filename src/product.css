@@ -68,7 +68,7 @@
 .detail-contact-heading { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
 .detail-contact-heading h2 { font-size: 22px; letter-spacing: -.025em; }
 .detail-contact-heading > div:first-child p { max-width: 530px; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-.detail-contact-copy { flex-shrink: 0; }
+.detail-contact-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; flex-shrink: 0; max-width: 100%; }
 .detail-contact-email { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 44px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: #f8f8fa; color: var(--detail-accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .detail-contact-email:hover { background: #efeff3; }
 .detail-independence { max-width: 810px; margin: 22px 0 0; color: #75757d; font-size: 12px; line-height: 1.65; }

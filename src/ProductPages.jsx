@@ -127,7 +127,7 @@ function ProductScreenshotGallery({ screenshots }) {
   );
 }
 
-export function ProductPage({ page, product, onSupport }) {
+export function ProductPage({ page, pathname, product, onSupport }) {
   return <main className="detail-page detail-page--app" id="top" style={{ "--product-accent": page.accent }}>
     <div className="detail-breadcrumb"><a href="/#apps">← All apps</a></div>
     <section className="detail-hero" aria-labelledby="detail-title">
@@ -147,6 +147,6 @@ export function ProductPage({ page, product, onSupport }) {
       <div className="detail-preview-caption"><span>{page.compatibility}</span><a className="detail-text-link" href="#features">Explore the features <span aria-hidden="true">↓</span></a></div>
     </section>
     <ProductFeatures title={page.featureTitle} features={page.features} compact={page.compactFeatures} />
-    <ProductContact onSupport={onSupport} />
+    <ProductContact faqHref={`${pathname}/faq`} onSupport={onSupport} />
   </main>;
 }

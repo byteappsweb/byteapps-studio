@@ -137,7 +137,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
         </nav>
       </header>
 
-      {legalPage ? <LegalPage page={legalPage} pathname={currentPath} /> : isPricing ? <PricingPage products={products} /> : isGmail ? <GmailPage product={products.find((product) => product.id === "gmail")} onSupport={openSupport} /> : productPage ? <ProductPage page={productPage} product={products.find((product) => product.id === productPage.productId)} onSupport={openSupport} /> : <main id="top">
+      {legalPage ? <LegalPage page={legalPage} pathname={currentPath} /> : isPricing ? <PricingPage products={products} /> : isGmail ? <GmailPage product={products.find((product) => product.id === "gmail")} onSupport={openSupport} /> : productPage ? <ProductPage page={productPage} pathname={currentPath} product={products.find((product) => product.id === productPage.productId)} onSupport={openSupport} /> : <main id="top">
         <section className="hero" aria-labelledby="hero-title">
           <p className="eyebrow"><span /> Independent studio · Shenzhen</p>
           <h1 id="hero-title">Small apps.<br /><em>Thoughtfully made.</em></h1>
