@@ -1,5 +1,6 @@
 import { ProductContact } from "./ProductContact.jsx";
-import { ProductFeatures, ProductIdentity } from "./ProductOverview.jsx";
+import { Fragment } from "react";
+import { ProductIdentity } from "./ProductOverview.jsx";
 
 const assets = "/assets/products/world-clock";
 
@@ -24,12 +25,52 @@ export function ClockFaces() {
   </div>;
 }
 
-const features = [
-  ["Daylight across cities", "Follow the sun across the world map. Your city list shows the local date, time difference, and working hours, even when it is already tomorrow overseas."],
-  ["Clocks for your Home Screen", "Choose a map, a city illustration, or a flip clock. Set the cities and colors, then save the combination as a widget preset."],
-  ["Sunrise and weather", "Look up sunrise and sunset for a city, then check its local forecast before making plans."],
-  ["Travel essentials", "Check local holidays, convert currencies with reference exchange rates, and find emergency phone numbers for your destination."],
+const widgetStyles = [
+  { name: "Daylight Map", image: "daylight-map", wide: true, alt: "Local times plotted over the sunlit and shaded halves of a world map" },
+  { name: "Pixel", image: "pixel", alt: "A dotted globe with a night clock for Los Angeles" },
+  { name: "Flag", image: "flag", alt: "US flags beside local clocks for Los Angeles and New York" },
+  { name: "Quad Grid", image: "quad-grid", alt: "Four city times arranged in a two-by-two grid" },
+  { name: "Next Sunrise", image: "next-sunrise", alt: "Next sunrise time for Shanghai on a blue Local Tool widget" },
+  { name: "Work Hours", image: "work-hours", wide: true, alt: "Four horizontal timelines comparing working hours across cities" },
+  { name: "City Card", image: "city-card", wide: true, alt: "Shanghai’s local time, skyline, and daylight curve" },
+  { name: "Columns", image: "columns", wide: true, alt: "Four vertical city clocks colored by time of day" },
 ];
+
+const cityTools = [
+  { id: "forecast", name: "Local weather", sample: "Shenzhen", detail: "Check the local temperature and seven-day forecast before you pack.", alt: "Shenzhen weather card and daily forecast with highs and lows" },
+  { id: "solar", name: "Sunrise & sunset", sample: "Shenzhen", detail: "Follow the sun’s path and see how much daylight is left in the city.", alt: "Solar curve above a 06:49 sunrise and 17:39 sunset in Shenzhen" },
+  { id: "holidays", name: "Local holidays", sample: "New York", detail: "Pick a month to see which dates are public holidays at your destination.", alt: "A New York calendar with Christmas Day marked on December 25" },
+  { id: "currency", name: "Currency converter", sample: "Chinese yuan to Brazilian reais", detail: "Enter an amount, switch currencies, and check the reference rate and its date.", alt: "Example conversion from yuan to reais with the dated European Central Bank rate" },
+  { id: "emergency", name: "Emergency contacts", sample: "Paris", detail: "Find the local numbers for police, fire, or medical help, together with the official source.", alt: "Paris emergency directory with separate service numbers and a French government source" },
+];
+
+function WidgetGallery() {
+  return <section className="clock-showcase" id="widgets" aria-labelledby="clock-widgets-title">
+    <h2 id="clock-widgets-title">More Home Screen widgets</h2>
+    <div className="clock-style-grid">
+      {widgetStyles.map(({ name, image, wide, alt }) => <figure key={image} className={wide ? "clock-style-wide" : undefined}>
+        <img src={assets + "/" + image + ".webp"} alt={alt} width={wide ? 676 : 316} height="316" loading="lazy" />
+        <figcaption>{name}</figcaption>
+      </figure>)}
+    </div>
+  </section>;
+}
+
+function CityTools() {
+  return <section className="clock-showcase clock-tools" id="city-tools" aria-labelledby="clock-tools-title">
+    <h2 id="clock-tools-title">City tools</h2>
+    <fieldset className="clock-tool-picker" aria-labelledby="clock-tools-title">
+      {cityTools.map(({ id, name, sample, detail, alt }, index) => <Fragment key={id}>
+        <input className="clock-tool-radio" type="radio" name="city-tool" id={"pick-" + id} defaultChecked={index === 0} aria-controls={"preview-" + id} />
+        <label htmlFor={"pick-" + id} style={{ gridRow: index + 1 }}>{name}<span aria-hidden="true">→</span></label>
+        <figure id={"preview-" + id} className={"clock-tool-panel tool-" + id}>
+          <div className="clock-tool-picture"><img src={assets + "/tool-" + id + ".webp"} alt={alt} loading="lazy" /></div>
+          <figcaption><strong>{sample}</strong><p>{detail}</p></figcaption>
+        </figure>
+      </Fragment>)}
+    </fieldset>
+  </section>;
+}
 
 export function WorldClockPage({ onSupport }) {
   return <main className="detail-page clock-page" id="top">
@@ -39,7 +80,10 @@ export function WorldClockPage({ onSupport }) {
         <ProductIdentity product={worldClockProduct} />
         <p className="detail-tagline">{worldClockProduct.tagline}</p>
         <p className="detail-intro">{worldClockProduct.description}</p>
-        <div className="detail-actions"><a className="detail-button" href="/world-clock/faq#add-widget">How to add a widget <span aria-hidden="true">→</span></a></div>
+        <div className="detail-actions">
+          <a className="detail-button" href="#widgets">Browse widgets <span aria-hidden="true">↓</span></a>
+          <a className="detail-text-link" href="#city-tools">Explore city tools <span aria-hidden="true">↓</span></a>
+        </div>
         <p className="detail-availability">For iPhone and iPad · iOS / iPadOS 18 or later</p>
       </div>
       <figure className="clock-display">
@@ -47,7 +91,9 @@ export function WorldClockPage({ onSupport }) {
         <figcaption>World Lights · City Illustration · Flip Clock</figcaption>
       </figure>
     </section>
-    <ProductFeatures title="Local time and local context" features={features} />
+    <WidgetGallery />
+    <CityTools />
+    <div className="clock-guide-link"><a className="detail-text-link" href="/world-clock/faq#add-widget">How to add a widget <span aria-hidden="true">→</span></a></div>
     <ProductContact faqHref="/world-clock/faq" onSupport={onSupport} />
   </main>;
 }
