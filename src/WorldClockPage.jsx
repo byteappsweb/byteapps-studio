@@ -1,6 +1,6 @@
 import { ProductContact } from "./ProductContact.jsx";
 import { Fragment } from "react";
-import { ProductIdentity } from "./ProductOverview.jsx";
+import { ProductFeatures, ProductIdentity } from "./ProductOverview.jsx";
 
 const assets = "/assets/products/world-clock";
 
@@ -42,6 +42,13 @@ const cityTools = [
   { id: "holidays", name: "Local holidays", sample: "New York", detail: "Pick a month to see which dates are public holidays at your destination.", alt: "A New York calendar with Christmas Day marked on December 25" },
   { id: "currency", name: "Currency converter", sample: "Chinese yuan to Brazilian reais", detail: "Enter an amount, switch currencies, and check the reference rate and its date.", alt: "Example conversion from yuan to reais with the dated European Central Bank rate" },
   { id: "emergency", name: "Emergency contacts", sample: "Paris", detail: "Find the local numbers for police, fire, or medical help, together with the official source.", alt: "Paris emergency directory with separate service numbers and a French government source" },
+];
+
+const clockFeatures = [
+  ["Compare times before you call", "Open the time converter and move the dial to see what time it will be across your cities."],
+  ["Make a city list your own", "Search for cities, put them in the order you want, and open any city to see its daylight, local date, and tools."],
+  ["Save a widget preset", "Keep city lists, colors, and clock styles together in My Widgets, then choose a preset from Edit Widget on your Home Screen."],
+  ["Check the time from more places", <>Add a clock to your <a href="/world-clock/faq#lock-screen">Lock Screen</a>, or use a small widget in <a href="/world-clock/faq#standby">StandBy on iPhone</a>.</>],
 ];
 
 function WidgetGallery() {
@@ -93,6 +100,7 @@ export function WorldClockPage({ onSupport }) {
     </section>
     <WidgetGallery />
     <CityTools />
+    <ProductFeatures title="Use World Clock beyond the gallery" features={clockFeatures} />
     <div className="clock-guide-link"><a className="detail-text-link" href="/world-clock/faq#add-widget">How to add a widget <span aria-hidden="true">→</span></a></div>
     <ProductContact faqHref="/world-clock/faq" onSupport={onSupport} />
   </main>;

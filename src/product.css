@@ -189,3 +189,4 @@
   .clock-tool-panel { order: 1; width: 100%; margin-top: 8px; }
   .clock-tool-picture img { max-width: 100%; }
 }
+.clock-page .detail-feature p a { color: var(--detail-accent); text-decoration: underline; text-underline-offset: 3px; }
