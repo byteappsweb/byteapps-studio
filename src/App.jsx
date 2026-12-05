@@ -4,6 +4,8 @@ import { PricingPage, pricingPage } from "./PricingPage.jsx";
 import { GmailPage, gmailPage } from "./GmailPage.jsx";
 import { ProductPage, productPages } from "./ProductPages.jsx";
 
+import { ClockFaces, worldClockProduct } from "./WorldClockPage.jsx";
+
 const products = [
   {
     id: "deskwidgets", platform: "macOS", name: "DeskWidgets",
@@ -28,6 +30,7 @@ const products = [
     icon: "/assets/products/gmail-google-apps-icon.png", screenshot: "/assets/products/gmail-shot.webp", accent: "red",
     href: gmailPage.path, action: "Explore the app",
   },
+  worldClockProduct,
 ];
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -100,7 +103,7 @@ function Product({ product, index }) {
         </a>
       </div>
       <a className="product-visual" href={product.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} aria-label={`${product.action}: ${product.name}`}>
-        <img src={product.screenshot} alt={`${product.name} product screenshot`} />
+        {product === worldClockProduct ? <ClockFaces /> : <img src={product.screenshot} alt={`${product.name} product screenshot`} />}
       </a>
     </article>
   );
@@ -124,7 +127,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
   }
 
   useEffect(() => {
-    document.title = page ? `${page.documentTitle ?? page.title} — ByteApps Studio` : "ByteApps Studio — Thoughtful apps for Mac";
+    document.title = page ? `${page.documentTitle ?? page.title} — ByteApps Studio` : "ByteApps Studio — Thoughtful apps for Mac, iPhone and iPad";
     if (page) document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
   }, [page]);
 
@@ -142,7 +145,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
           <p className="eyebrow"><span /> Independent studio · Shenzhen</p>
           <h1 id="hero-title">Small apps.<br /><em>Thoughtfully made.</em></h1>
           <div className="hero-bottom">
-            <p>We build focused tools for Mac—designed to make your desktop calmer, your work lighter, and the everyday a little more delightful.</p>
+            <p>We build focused tools for Mac, iPhone, and iPad to help you organize your desktop, keep up with distant cities, and get through your day.</p>
             <a href="#apps">Meet our apps <span aria-hidden="true">↓</span></a>
           </div>
           <div className="app-rail" aria-label="ByteApps products">
@@ -170,7 +173,7 @@ export function App({ pathname = typeof window === "undefined" ? "/" : window.lo
       </main>}
 
       <footer>
-        <div><StudioBrand href={isHome ? "#top" : "/"} footer /><p>Thoughtful apps for Mac.</p></div>
+        <div><StudioBrand href={isHome ? "#top" : "/"} footer /><p>Thoughtful apps for Mac, iPhone and iPad.</p></div>
         <div className="footer-navigation">
           <LegalLinks currentPath={currentPath} productPath={legalPage?.productPath} />
         </div>

@@ -28,11 +28,11 @@ img { display: block; max-width: 100%; }
 .hero-bottom { display: grid; grid-template-columns: minmax(0, 660px) auto; justify-content: space-between; align-items: end; gap: 50px; }
 .hero-bottom p { margin: 0; color: var(--muted); font-size: clamp(18px, 1.7vw, 23px); line-height: 1.55; letter-spacing: -.02em; }
 .hero-bottom a, .studio-copy a { padding-bottom: 6px; border-bottom: 1px solid currentColor; font-size: 15px; font-weight: 700; white-space: nowrap; }
-.app-rail { margin-top: 90px; padding-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.app-rail { margin-top: 90px; padding-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .app-rail a { padding: 12px 22px 12px 0; display: flex; align-items: center; gap: 15px; border-right: 1px solid var(--line); font-size: 15px; font-weight: 670; }
 .app-rail a:not(:first-child) { padding-left: 22px; }
 .app-rail a:last-child { border-right: 0; }
-.app-rail img { width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 7px 18px rgba(0,0,0,.10); }
+.app-rail img { flex: none; width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 7px 18px rgba(0,0,0,.10); }
 
 .work { margin-top: 74px; padding-top: 128px; background: #171719; color: #fff; }
 .section-intro { width: min(1380px, calc(100% - 64px)); margin: 0 auto 86px; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 48px; align-items: start; }

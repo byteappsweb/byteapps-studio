@@ -23,8 +23,8 @@ try {
   const template = await readFile("dist/client/index.html", "utf8");
   const escapeAttribute = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
   const home = {
-    title: "ByteApps Studio — Thoughtful apps for Mac",
-    description: "ByteApps Studio creates thoughtful Mac apps, including DeskWidgets, Desktop Organizer, and Desktop for Gmail +Google Apps.",
+    title: "ByteApps Studio — Thoughtful apps for Mac, iPhone and iPad",
+    description: "Discover World Clock for iPhone and iPad, alongside DeskWidgets, Desktop Organizer, and Desktop for Gmail +Google Apps for Mac.",
   };
   for (const [pathname, page] of [["/", home], ["/pricing", pricingPage], [gmailPage.path, gmailPage], ...Object.entries(productPages), ...Object.entries(legalPages)]) {
     const title = pathname === "/" ? page.title : `${page.documentTitle ?? page.title} — ByteApps Studio`;

@@ -2,7 +2,10 @@ import { useRef, useState } from "react";
 import { ProductContact } from "./ProductContact.jsx";
 import { ProductFeatures, ProductIdentity } from "./ProductOverview.jsx";
 
+import { WorldClockPage, worldClockPage } from "./WorldClockPage.jsx";
+
 export const productPages = {
+  "/world-clock": worldClockPage,
   "/deskwidgets": {
     productId: "deskwidgets",
     title: "DeskWidgets",
@@ -128,6 +131,7 @@ function ProductScreenshotGallery({ screenshots }) {
 }
 
 export function ProductPage({ page, pathname, product, onSupport }) {
+  if (page === worldClockPage) return <WorldClockPage onSupport={onSupport} />;
   return <main className="detail-page detail-page--app" id="top" style={{ "--product-accent": page.accent }}>
     <div className="detail-breadcrumb"><a href="/#apps">← All apps</a></div>
     <section className="detail-hero" aria-labelledby="detail-title">

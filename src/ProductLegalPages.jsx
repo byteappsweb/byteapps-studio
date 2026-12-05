@@ -1,5 +1,6 @@
 // Product policy text from the corresponding ByteApps Super page.
 export const productPolicyNavigation = {
+  "/world-clock": { name: "World Clock", supportEmail: "support@byteapps.studio" },
   "/deskwidgets": {
     name: "DeskWidgets",
     supportEmail: "support@deskwidgets.com",

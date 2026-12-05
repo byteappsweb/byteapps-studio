@@ -1,6 +1,8 @@
 import { productLegalPages, productPolicyNavigation } from "./ProductLegalPages.jsx";
 import { ProductFaq, productFaqPages } from "./ProductFaqs.jsx";
 
+import { worldClockResources } from "./WorldClockResources.jsx";
+
 export const SUPPORT_EMAIL = "support@byteapps.studio";
 const company = "Shenzhen Chengsi Technology Co., Ltd.";
 const Contact = () => <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
@@ -165,7 +167,7 @@ const studioLegalPages = {
   },
 };
 
-export const legalPages = { ...studioLegalPages, ...productLegalPages, ...productFaqPages };
+export const legalPages = { ...studioLegalPages, ...productLegalPages, ...productFaqPages, ...worldClockResources };
 
 export function LegalLinks({ currentPath, productPath = currentPath }) {
   const product = productPolicyNavigation[productPath];
